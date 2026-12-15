@@ -5,21 +5,25 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- font awesome cdn link -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
 
-    <!-- custom css file link -->
-    <link rel="stylesheet" href="style.css" />
-
-    <!-- custom css 2 file link -->
-    <link rel="stylesheet" href="style2.css" />
-
-    <title>Table UI design</title>
+    <title>Customers — Table UI</title>
+    <meta name="description" content="A customer management table with search, sorting, status pills, row actions and pagination." />
+    <link rel="stylesheet" href="style.css?v=20261215a" />
+    <link rel="stylesheet" href="style2.css?v=20261215a" />
   </head>
   <body>
+    <header class="app-bar">
+      <div>
+        <p class="app-eyebrow">Dashboard / Customers</p>
+        <h1>Customers</h1>
+      </div>
+      <p class="app-meta">142 records</p>
+    </header>
+
     <section class="table-header">
       <div class="entries-control">
         <div class="select">
@@ -238,7 +242,7 @@
             <td>Sanderson</td>
             <td>25/09/2022</td>
             <td>$22.95</td>
-            <td>cash on delivery</td>
+            <td>Cash on delivery</td>
             <td>
               <p class="status status-canceled">Canceled</p>
             </td>
@@ -313,7 +317,7 @@
             <td>Dominic</td>
             <td>24/10/2022</td>
             <td>$249.95</td>
-            <td>cash on delivery</td>
+            <td>Cash on delivery</td>
             <td>
               <p class="status status-delivered">Delivered</p>
             </td>
@@ -382,6 +386,7 @@
       </table>
     </section>
     <section class="table-footer">
+      <p class="footer-summary">Showing 1–10 of 142</p>
       <div class="pagination">
         <button class="pagination-nav">Previous</button>
         <div class="pagination-numbers">

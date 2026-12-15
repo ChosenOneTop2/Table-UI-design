@@ -1,22 +1,69 @@
-@media (max-width: 768px) {
-  .table-header, .table-footer {
-    padding: 12px 15px;
-  }
-  
-  .table-body {
-    display: block;
-    width: 100vw; 
-    margin-left: -15px;
-    padding: 0;
+@media (max-width: 900px) {
+  body {
+    padding: 14px 14px 20px;
   }
 
-  .table-body table {
-    min-width: 1250px;
-  }
-  
-  th, td {
-    width: auto !important;
+  .app-bar {
+    align-items: flex-start;
+    margin-bottom: 12px;
   }
 
+  .app-bar h1 {
+    font-size: 21px;
+  }
+
+  .app-meta {
+    display: none;
+  }
+
+  .entries-control {
+    gap: 10px;
+  }
+
+  .select-next {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .search-box {
+    flex: 1;
+    width: auto;
+    max-width: none;
+  }
+
+  table {
+    min-width: 860px;
+  }
+
+  .table-footer {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .footer-summary {
+    width: 100%;
+    text-align: center;
+  }
 }
 
+@media (max-width: 480px) {
+  .app-bar h1 {
+    font-size: 19px;
+  }
+
+  .show,
+  .entries {
+    font-size: 10.5px;
+  }
+
+  .search-box {
+    padding: 5px 10px;
+  }
+
+  .customer {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+}
