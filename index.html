@@ -2,400 +2,245 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-
     <title>Customers — Table UI</title>
-    <meta name="description" content="A customer management table with search, sorting, status pills, row actions and pagination." />
-    <link rel="stylesheet" href="style.css?v=20261215a" />
-    <link rel="stylesheet" href="style2.css?v=20261215a" />
+    <meta
+      name="description"
+      content="A working customer table: search, filter, sort, paginate, add, edit and delete records."
+    />
+    <meta name="theme-color" content="#eef1f5" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" href="fonts/plex-sans-400.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="fonts/plex-sans-600.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="fonts/plex-mono-400.woff2" crossorigin />
+    <link rel="stylesheet" href="style.css?v=20261217a" />
   </head>
   <body>
-    <header class="app-bar">
-      <div>
-        <p class="app-eyebrow">Dashboard / Customers</p>
-        <h1>Customers</h1>
-      </div>
-      <p class="app-meta">142 records</p>
-    </header>
+    <main class="shell">
+      <header class="head">
+        <div>
+          <h1>Customers</h1>
+          <p class="head-note">
+            <span id="total-count">34</span> customers on file. Newest orders are
+            listed first.
+          </p>
+        </div>
+        <button class="btn btn-primary" id="add-customer" type="button">
+          Add customer
+        </button>
+      </header>
 
-    <section class="table-header">
-      <div class="entries-control">
-        <div class="select">
-          <h3 class="show">Show</h3>
-          <select class="entries-select">
-            <option value="10">10</option>
-            <option value="20">20</option>
-            <option value="30">30</option>
-            <option value="50">50</option>
-          </select>
-          <h3 class="entries">entries</h3>
-        </div>
-        <div class="select-next">
-          <div class="search-box">
-            <button class="search-button">
-              <i class="fas fa-search search-icon"></i>
+      <section class="panel">
+        <div class="filters">
+          <div class="field field-search">
+            <label for="q">Search</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="9" cy="9" r="6" />
+                <path d="M13.5 13.5 17 17" />
+              </svg>
+              <input
+                id="q"
+                type="search"
+                placeholder="Name, product or tracking ID"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="status-filter">Status</label>
+            <select id="status-filter">
+              <option value="all">All statuses</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Process">Process</option>
+              <option value="Canceled">Canceled</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="per-page">Rows per page</label>
+            <select id="per-page">
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+            </select>
+          </div>
+
+          <div class="field field-reset">
+            <button class="btn btn-quiet" id="reset-filters" type="button">
+              Reset
             </button>
-            <input type="text" class="search-input" placeholder="Search..." />
-          </div>
-          <div class="customer-button">
-            <button class="customer">+ Add customer</button>
           </div>
         </div>
-      </div>
-    </section>
-    <section class="table-body">
-      <table>
-        <thead>
-          <tr>
-            <th>Tracking ID</th>
-            <th>
-              <div class="th-with-icon">
-                <span>Product</span>
-                <svg
-                  class="svg-icon"
-                  width="17"
-                  height="16"
-                  viewBox="0 0 17 16"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M4.40132 7.33334H12.0993C12.674 7.33334 12.9793 6.65335 12.5973 6.22335L8.74865 1.89335C8.68622 1.82288 8.60955 1.76647 8.5237 1.72783C8.43786 1.6892 8.34479 1.66922 8.25065 1.66922C8.15651 1.66922 8.06344 1.6892 7.97759 1.72783C7.89175 1.76647 7.81508 1.82288 7.75265 1.89335L3.90265 6.22335C3.52065 6.65335 3.82598 7.33334 4.40132 7.33334ZM7.75198 14.106C7.81441 14.1765 7.89108 14.2329 7.97693 14.2715C8.06277 14.3102 8.15584 14.3301 8.24998 14.3301C8.34412 14.3301 8.43719 14.3102 8.52304 14.2715C8.60888 14.2329 8.68555 14.1765 8.74798 14.106L12.5966 9.77601C12.9793 9.34668 12.674 8.66668 12.0986 8.66668H4.40132C3.82665 8.66668 3.52132 9.34668 3.90332 9.77668L7.75198 14.106Z"
-                    fill="#9E9E9E"
-                  />
-                </svg>
-              </div>
-            </th>
-            <th>
-              <div class="th-with-icon">
-                <span>Customer</span>
-                <svg
-                  class="svg-icon"
-                  width="17"
-                  height="16"
-                  viewBox="0 0 17 16"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M4.40132 7.33334H12.0993C12.674 7.33334 12.9793 6.65335 12.5973 6.22335L8.74865 1.89335C8.68622 1.82288 8.60955 1.76647 8.5237 1.72783C8.43786 1.6892 8.34479 1.66922 8.25065 1.66922C8.15651 1.66922 8.06344 1.6892 7.97759 1.72783C7.89175 1.76647 7.81508 1.82288 7.75265 1.89335L3.90265 6.22335C3.52065 6.65335 3.82598 7.33334 4.40132 7.33334ZM7.75198 14.106C7.81441 14.1765 7.89108 14.2329 7.97693 14.2715C8.06277 14.3102 8.15584 14.3301 8.24998 14.3301C8.34412 14.3301 8.43719 14.3102 8.52304 14.2715C8.60888 14.2329 8.68555 14.1765 8.74798 14.106L12.5966 9.77601C12.9793 9.34668 12.674 8.66668 12.0986 8.66668H4.40132C3.82665 8.66668 3.52132 9.34668 3.90332 9.77668L7.75198 14.106Z"
-                    fill="#9E9E9E"
-                  />
-                </svg>
-              </div>
-            </th>
-            <th>
-              <div class="th-with-icon">
-                <span>Date</span>
-                <svg
-                  class="svg-icon"
-                  width="17"
-                  height="16"
-                  viewBox="0 0 17 16"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M4.40132 7.33334H12.0993C12.674 7.33334 12.9793 6.65335 12.5973 6.22335L8.74865 1.89335C8.68622 1.82288 8.60955 1.76647 8.5237 1.72783C8.43786 1.6892 8.34479 1.66922 8.25065 1.66922C8.15651 1.66922 8.06344 1.6892 7.97759 1.72783C7.89175 1.76647 7.81508 1.82288 7.75265 1.89335L3.90265 6.22335C3.52065 6.65335 3.82598 7.33334 4.40132 7.33334ZM7.75198 14.106C7.81441 14.1765 7.89108 14.2329 7.97693 14.2715C8.06277 14.3102 8.15584 14.3301 8.24998 14.3301C8.34412 14.3301 8.43719 14.3102 8.52304 14.2715C8.60888 14.2329 8.68555 14.1765 8.74798 14.106L12.5966 9.77601C12.9793 9.34668 12.674 8.66668 12.0986 8.66668H4.40132C3.82665 8.66668 3.52132 9.34668 3.90332 9.77668L7.75198 14.106Z"
-                    fill="#9E9E9E"
-                  />
-                </svg>
-              </div>
-            </th>
-            <th>Amount</th>
-            <th>Payment Mode</th>
-            <th>
-              <div class="th-with-icon">
-                <span>Status</span>
-                <svg
-                  class="svg-icon"
-                  width="17"
-                  height="16"
-                  viewBox="0 0 17 16"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M4.40132 7.33334H12.0993C12.674 7.33334 12.9793 6.65335 12.5973 6.22335L8.74865 1.89335C8.68622 1.82288 8.60955 1.76647 8.5237 1.72783C8.43786 1.6892 8.34479 1.66922 8.25065 1.66922C8.15651 1.66922 8.06344 1.6892 7.97759 1.72783C7.89175 1.76647 7.81508 1.82288 7.75265 1.89335L3.90265 6.22335C3.52065 6.65335 3.82598 7.33334 4.40132 7.33334ZM7.75198 14.106C7.81441 14.1765 7.89108 14.2329 7.97693 14.2715C8.06277 14.3102 8.15584 14.3301 8.24998 14.3301C8.34412 14.3301 8.43719 14.3102 8.52304 14.2715C8.60888 14.2329 8.68555 14.1765 8.74798 14.106L12.5966 9.77601C12.9793 9.34668 12.674 8.66668 12.0986 8.66668H4.40132C3.82665 8.66668 3.52132 9.34668 3.90332 9.77668L7.75198 14.106Z"
-                    fill="#9E9E9E"
-                  />
-                </svg>
-              </div>
-            </th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>#20462</td>
-            <td>
-              <div class="img-group">
-                <img src="images/table Img1.png" alt="" /> Hat
-              </div>
-            </td>
-            <td>Matt Dickerson</td>
-            <td>13/05/2022</td>
-            <td>$4.95</td>
-            <td>Transfer Bank</td>
-            <td>
-              <p class="status status-delivered">Delivered</p>
-            </td>
-            <td>
-              <div class="btn-container">
-                <button class="td-btn td-btn-edit" title="Edit">
-                  <i class="fas fa-edit"></i>
-                </button>
-                <button class="td-btn td-btn-trash" title="Delete">
-                  <i class="fas fa-trash-alt"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td>#18933</td>
-            <td>
-              <div class="img-group">
-                <img src="images/table Img2.png" alt="" /> Laptop
-              </div>
-            </td>
-            <td>Wiktoria</td>
-            <td>22/05/2022</td>
-            <td>$8.95</td>
-            <td>Cash on delivery</td>
-            <td>
-              <p class="status status-delivered">Delivered</p>
-            </td>
-            <td>
-              <div class="btn-container">
-                <button class="td-btn td-btn-edit" title="Edit">
-                  <i class="fas fa-edit"></i>
-                </button>
-                <button class="td-btn td-btn-trash" title="Delete">
-                  <i class="fas fa-trash-alt"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td>#45169</td>
-            <td>
-              <div class="img-group">
-                <img src="images/table Img3.png" alt="" /> phone
-              </div>
-            </td>
-            <td>Trixie Byrd</td>
-            <td>15/06/2022</td>
-            <td>$1,149.95</td>
-            <td>Cash on delivery</td>
-            <td>
-              <p class="status status-process">Process</p>
-            </td>
-            <td>
-              <div class="btn-container">
-                <button class="td-btn td-btn-edit" title="Edit">
-                  <i class="fas fa-edit"></i>
-                </button>
-                <button class="td-btn td-btn-trash" title="Delete">
-                  <i class="fas fa-trash-alt"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td>#34304</td>
-            <td>
-              <div class="img-group">
-                <img src="images/table Img4.png" alt="" /> Bag
-              </div>
-            </td>
-            <td>Brad Mason</td>
-            <td>06/09/2022</td>
-            <td>$899.95</td>
-            <td>Transfer Bank</td>
-            <td>
-              <p class="status status-process">Process</p>
-            </td>
-            <td>
-              <div class="btn-container">
-                <button class="td-btn td-btn-edit" title="Edit">
-                  <i class="fas fa-edit"></i>
-                </button>
-                <button class="td-btn td-btn-trash" title="Delete">
-                  <i class="fas fa-trash-alt"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td>#17188</td>
-            <td>
-              <div class="img-group">
-                <img src="images/table Img5.png" alt="" /> Headset
-              </div>
-            </td>
-            <td>Sanderson</td>
-            <td>25/09/2022</td>
-            <td>$22.95</td>
-            <td>Cash on delivery</td>
-            <td>
-              <p class="status status-canceled">Canceled</p>
-            </td>
-            <td>
-              <div class="btn-container">
-                <button class="td-btn td-btn-edit" title="Edit">
-                  <i class="fas fa-edit"></i>
-                </button>
-                <button class="td-btn td-btn-trash" title="Delete">
-                  <i class="fas fa-trash-alt"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td>#73003</td>
-            <td>
-              <div class="img-group">
-                <img src="images/table Img6.png" alt="" /> Mouse
-              </div>
-            </td>
-            <td>Jun Redfern</td>
-            <td>04/10/2022</td>
-            <td>$54.95</td>
-            <td>Transfer Bank</td>
-            <td>
-              <p class="status status-delivered">Delivered</p>
-            </td>
-            <td>
-              <div class="btn-container">
-                <button class="td-btn td-btn-edit" title="Edit">
-                  <i class="fas fa-edit"></i>
-                </button>
-                <button class="td-btn td-btn-trash" title="Delete">
-                  <i class="fas fa-trash-alt"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td>#58825</td>
-            <td>
-              <div class="img-group">
-                <img src="images/table Img7.png" alt="" /> clock
-              </div>
-            </td>
-            <td>Miriam Kidd</td>
-            <td>17/10/2022</td>
-            <td>$174.95</td>
-            <td>Transfer Bank</td>
-            <td>
-              <p class="status status-delivered">Delivered</p>
-            </td>
-            <td>
-              <div class="btn-container">
-                <button class="td-btn td-btn-edit" title="Edit">
-                  <i class="fas fa-edit"></i>
-                </button>
-                <button class="td-btn td-btn-trash" title="Delete">
-                  <i class="fas fa-trash-alt"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td>#44122</td>
-            <td>
-              <div class="img-group">
-                <img src="images/table Img8.png" alt="" /> T-shirt
-              </div>
-            </td>
-            <td>Dominic</td>
-            <td>24/10/2022</td>
-            <td>$249.95</td>
-            <td>Cash on delivery</td>
-            <td>
-              <p class="status status-delivered">Delivered</p>
-            </td>
-            <td>
-              <div class="btn-container">
-                <button class="td-btn td-btn-edit" title="Edit">
-                  <i class="fas fa-edit"></i>
-                </button>
-                <button class="td-btn td-btn-trash" title="Delete">
-                  <i class="fas fa-trash-alt"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td>#89094</td>
-            <td>
-              <div class="img-group">
-                <img src="images/table Img9.png" alt="" /> Monitor
-              </div>
-            </td>
-            <td>Shanice</td>
-            <td>01/11/2022</td>
-            <td>$899.95</td>
-            <td>Transfer Bank</td>
-            <td>
-              <p class="status status-canceled">Canceled</p>
-            </td>
-            <td>
-              <div class="btn-container">
-                <button class="td-btn td-btn-edit" title="Edit">
-                  <i class="fas fa-edit"></i>
-                </button>
-                <button class="td-btn td-btn-trash" title="Delete">
-                  <i class="fas fa-trash-alt"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td>#85252</td>
-            <td>
-              <div class="img-group">
-                <img src="images/table Img10.png" alt="" /> Keyboard
-              </div>
-            </td>
-            <td>Poppy-Rose</td>
-            <td>22/11/2022</td>
-            <td>$6.948</td>
-            <td>Transfer Bank</td>
-            <td>
-              <p class="status status-process">Process</p>
-            </td>
-            <td>
-              <div class="btn-container">
-                <button class="td-btn td-btn-edit" title="Edit">
-                  <i class="fas fa-edit"></i>
-                </button>
-                <button class="td-btn td-btn-trash" title="Delete">
-                  <i class="fas fa-trash-alt"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-    <section class="table-footer">
-      <p class="footer-summary">Showing 1–10 of 142</p>
-      <div class="pagination">
-        <button class="pagination-nav">Previous</button>
-        <div class="pagination-numbers">
-          <button class="page-number active">1</button>
-          <button class="page-number">2</button>
-          <button class="page-number">3</button>
+
+        <p class="result-line" id="result-line" role="status">
+          Showing 1–10 of 34 customers
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">
+              Customers. Sort by tracking ID, product, customer, date or amount.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" data-key="id" aria-sort="none">
+                  <button class="sort" type="button" data-sort="id">
+                    Tracking ID
+                    <svg class="sort-mark" viewBox="0 0 10 6" aria-hidden="true">
+                      <path d="M1 1l4 4 4-4" />
+                    </svg>
+                  </button>
+                </th>
+                <th scope="col" data-key="product" aria-sort="none">
+                  <button class="sort" type="button" data-sort="product">
+                    Product
+                    <svg class="sort-mark" viewBox="0 0 10 6" aria-hidden="true">
+                      <path d="M1 1l4 4 4-4" />
+                    </svg>
+                  </button>
+                </th>
+                <th scope="col" data-key="customer" aria-sort="none">
+                  <button class="sort" type="button" data-sort="customer">
+                    Customer
+                    <svg class="sort-mark" viewBox="0 0 10 6" aria-hidden="true">
+                      <path d="M1 1l4 4 4-4" />
+                    </svg>
+                  </button>
+                </th>
+                <th scope="col" data-key="date" aria-sort="descending">
+                  <button class="sort is-sorted" type="button" data-sort="date">
+                    Date
+                    <svg class="sort-mark" viewBox="0 0 10 6" aria-hidden="true">
+                      <path d="M1 1l4 4 4-4" />
+                    </svg>
+                  </button>
+                </th>
+                <th scope="col" data-key="amount" aria-sort="none">
+                  <button class="sort" type="button" data-sort="amount">
+                    Amount
+                    <svg class="sort-mark" viewBox="0 0 10 6" aria-hidden="true">
+                      <path d="M1 1l4 4 4-4" />
+                    </svg>
+                  </button>
+                </th>
+                <th scope="col" data-key="payment" aria-sort="none">
+                  <button class="sort" type="button" data-sort="payment">
+                    Payment
+                    <svg class="sort-mark" viewBox="0 0 10 6" aria-hidden="true">
+                      <path d="M1 1l4 4 4-4" />
+                    </svg>
+                  </button>
+                </th>
+                <th scope="col" data-key="status" aria-sort="none">
+                  <button class="sort" type="button" data-sort="status">
+                    Status
+                    <svg class="sort-mark" viewBox="0 0 10 6" aria-hidden="true">
+                      <path d="M1 1l4 4 4-4" />
+                    </svg>
+                  </button>
+                </th>
+                <th scope="col" class="col-actions">
+                  <span class="visually-hidden">Row actions</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
         </div>
-        <button class="pagination-nav">Next</button>
+
+        <nav class="pager" aria-label="Pagination">
+          <p class="pager-range" id="pager-range">1–10 of 34</p>
+          <div class="pager-controls">
+            <button class="pager-step" id="prev" type="button">Previous</button>
+            <div class="pager-pages" id="pages"></div>
+            <button class="pager-step" id="next" type="button">Next</button>
+          </div>
+        </nav>
+      </section>
+
+      <p class="page-note">
+        Demo data. Changes live in this tab only.
+      </p>
+    </main>
+
+    <dialog class="modal" id="customer-dialog" aria-labelledby="dialog-title">
+      <form id="customer-form" novalidate>
+        <h2 id="dialog-title">Add customer</h2>
+
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="f-customer">Customer name</label>
+            <input id="f-customer" name="customer" type="text" autocomplete="name" />
+            <p class="field-error" id="err-customer"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-product">Product</label>
+            <select id="f-product" name="product"></select>
+            <p class="field-error" id="err-product"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-amount">Amount (USD)</label>
+            <input id="f-amount" name="amount" type="number" step="0.01" min="0.01" inputmode="decimal" />
+            <p class="field-error" id="err-amount"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-date">Order date</label>
+            <input id="f-date" name="date" type="date" />
+            <p class="field-error" id="err-date"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-payment">Payment</label>
+            <select id="f-payment" name="payment">
+              <option>Bank transfer</option>
+              <option>Cash on delivery</option>
+              <option>Card</option>
+            </select>
+            <p class="field-error" id="err-payment"></p>
+          </div>
+
+          <div class="field field-full">
+            <label for="f-status">Status</label>
+            <select id="f-status" name="status">
+              <option>Delivered</option>
+              <option>Process</option>
+              <option>Canceled</option>
+            </select>
+            <p class="field-error" id="err-status"></p>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-quiet" type="button" data-close>Cancel</button>
+          <button class="btn btn-primary" id="save-customer" type="submit">
+            Save customer
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal modal-small" id="delete-dialog" aria-labelledby="delete-title">
+      <div class="confirm">
+        <h2 id="delete-title">Delete this customer?</h2>
+        <p id="delete-body">
+          Their order leaves the table. This cannot be undone.
+        </p>
+        <div class="modal-actions">
+          <button class="btn btn-quiet" type="button" data-close>Keep record</button>
+          <button class="btn btn-danger" id="confirm-delete" type="button">
+            Delete customer
+          </button>
+        </div>
       </div>
-    </section>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="script.js?v=20261217a" defer></script>
   </body>
 </html>
