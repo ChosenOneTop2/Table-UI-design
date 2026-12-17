@@ -17,33 +17,33 @@
   var SEED = [
     ["#20462", "Hat", "Matt Dickerson", "2026-12-14", 41.5, "Bank transfer", "Delivered"],
     ["#18933", "Laptop", "Wiktoria", "2026-12-12", 8.95, "Cash on delivery", "Delivered"],
-    ["#45169", "Phone", "Trixie Byrd", "2026-12-10", 1149.95, "Cash on delivery", "Process"],
-    ["#34304", "Bag", "Brad Mason", "2026-12-09", 899.95, "Bank transfer", "Process"],
+    ["#45169", "Phone", "Trixie Byrd", "2026-12-10", 1149.95, "Cash on delivery", "Processing"],
+    ["#34304", "Bag", "Brad Mason", "2026-12-09", 899.95, "Bank transfer", "Processing"],
     ["#17188", "Headset", "Sanderson", "2026-12-07", 22.95, "Cash on delivery", "Canceled"],
     ["#73003", "Mouse", "Jun Redfern", "2026-12-04", 54.95, "Bank transfer", "Delivered"],
     ["#58825", "Clock", "Miriam Kidd", "2026-12-02", 174.95, "Card", "Delivered"],
     ["#44122", "T-shirt", "Dominic", "2026-11-30", 249.95, "Cash on delivery", "Delivered"],
     ["#89094", "Monitor", "Shanice", "2026-11-27", 899.95, "Bank transfer", "Canceled"],
-    ["#85252", "Keyboard", "Poppy-Rose", "2026-11-25", 6.95, "Bank transfer", "Process"],
+    ["#85252", "Keyboard", "Poppy-Rose", "2026-11-25", 6.95, "Bank transfer", "Processing"],
     ["#90117", "Laptop", "Owen Marsh", "2026-11-22", 1249.0, "Card", "Delivered"],
-    ["#90234", "Headset", "Adaeze Nwosu", "2026-11-20", 89.5, "Bank transfer", "Process"],
+    ["#90234", "Headset", "Adaeze Nwosu", "2026-11-20", 89.5, "Bank transfer", "Processing"],
     ["#90348", "Bag", "Lena Fischer", "2026-11-18", 320.0, "Card", "Delivered"],
     ["#90451", "Phone", "Ines Duarte", "2026-11-16", 679.95, "Cash on delivery", "Delivered"],
     ["#90562", "Clock", "Tunde Bakare", "2026-11-14", 95.0, "Bank transfer", "Canceled"],
-    ["#90677", "Monitor", "Grace Okafor", "2026-11-12", 540.0, "Card", "Process"],
+    ["#90677", "Monitor", "Grace Okafor", "2026-11-12", 540.0, "Card", "Processing"],
     ["#90788", "Mouse", "Hugo Lindqvist", "2026-11-11", 34.5, "Bank transfer", "Delivered"],
     ["#90899", "T-shirt", "Nadia Haddad", "2026-11-09", 78.25, "Cash on delivery", "Delivered"],
     ["#91002", "Keyboard", "Ravi Menon", "2026-11-07", 149.99, "Card", "Delivered"],
-    ["#91113", "Hat", "Amara Eze", "2026-11-05", 29.0, "Bank transfer", "Process"],
+    ["#91113", "Hat", "Amara Eze", "2026-11-05", 29.0, "Bank transfer", "Processing"],
     ["#91224", "Laptop", "Lucas Pereira", "2026-11-03", 1099.0, "Bank transfer", "Delivered"],
     ["#91335", "Phone", "Fatima Bello", "2026-11-01", 449.0, "Card", "Delivered"],
     ["#91446", "Headset", "Ethan Cole", "2026-10-30", 129.0, "Cash on delivery", "Canceled"],
     ["#91557", "Bag", "Chiara Rossi", "2026-10-28", 260.0, "Card", "Delivered"],
-    ["#91668", "Phone", "Samuel Adeyemi", "2026-10-25", 720.5, "Bank transfer", "Process"],
+    ["#91668", "Phone", "Samuel Adeyemi", "2026-10-25", 720.5, "Bank transfer", "Processing"],
     ["#91779", "Clock", "Ingrid Solberg", "2026-10-23", 138.0, "Card", "Delivered"],
     ["#91880", "Monitor", "Kojo Mensah", "2026-10-21", 615.0, "Bank transfer", "Delivered"],
     ["#91991", "T-shirt", "Maya Lindgren", "2026-10-19", 64.0, "Cash on delivery", "Delivered"],
-    ["#92002", "Mouse", "Diego Alvarez", "2026-10-17", 42.0, "Card", "Process"],
+    ["#92002", "Mouse", "Diego Alvarez", "2026-10-17", 42.0, "Card", "Processing"],
     ["#92113", "Keyboard", "Hana Sato", "2026-10-15", 189.0, "Bank transfer", "Delivered"],
     ["#92224", "Hat", "Noah Bennett", "2026-10-13", 26.5, "Cash on delivery", "Delivered"],
     ["#92335", "Laptop", "Zineb Amrani", "2026-10-11", 999.0, "Card", "Canceled"],
@@ -89,7 +89,6 @@
     pages: document.getElementById("pages"),
     prev: document.getElementById("prev"),
     next: document.getElementById("next"),
-    total: document.getElementById("total-count"),
     add: document.getElementById("add-customer"),
     dialog: document.getElementById("customer-dialog"),
     title: document.getElementById("dialog-title"),
@@ -285,8 +284,6 @@
 
     el.prev.disabled = state.page <= 1 || !total;
     el.next.disabled = state.page >= pages || !total;
-
-    el.total.textContent = customers.length;
 
     Array.prototype.forEach.call(document.querySelectorAll("th[data-key]"), function (th) {
       var isSorted = th.getAttribute("data-key") === state.sortKey;

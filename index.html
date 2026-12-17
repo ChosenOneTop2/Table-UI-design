@@ -13,18 +13,12 @@
     <link rel="preload" as="font" type="font/woff2" href="fonts/plex-sans-400.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="fonts/plex-sans-600.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="fonts/plex-mono-400.woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=20261217a" />
+    <link rel="stylesheet" href="style.css?v=20261217b" />
   </head>
   <body>
     <main class="shell">
       <header class="head">
-        <div>
-          <h1>Customers</h1>
-          <p class="head-note">
-            <span id="total-count">34</span> customers on file. Newest orders are
-            listed first.
-          </p>
-        </div>
+        <h1>Customers</h1>
         <button class="btn btn-primary" id="add-customer" type="button">
           Add customer
         </button>
@@ -53,7 +47,7 @@
             <select id="status-filter">
               <option value="all">All statuses</option>
               <option value="Delivered">Delivered</option>
-              <option value="Process">Process</option>
+              <option value="Processing">Processing</option>
               <option value="Canceled">Canceled</option>
             </select>
           </div>
@@ -75,7 +69,7 @@
         </div>
 
         <p class="result-line" id="result-line" role="status">
-          Showing 1–10 of 34 customers
+          Showing 34 customers
         </p>
 
         <div class="table-wrap">
@@ -85,7 +79,7 @@
             </caption>
             <thead>
               <tr>
-                <th scope="col" data-key="id" aria-sort="none">
+                <th scope="col" class="col-id" data-key="id" aria-sort="none">
                   <button class="sort" type="button" data-sort="id">
                     Tracking ID
                     <svg class="sort-mark" viewBox="0 0 10 6" aria-hidden="true">
@@ -93,7 +87,7 @@
                     </svg>
                   </button>
                 </th>
-                <th scope="col" data-key="product" aria-sort="none">
+                <th scope="col" class="col-product" data-key="product" aria-sort="none">
                   <button class="sort" type="button" data-sort="product">
                     Product
                     <svg class="sort-mark" viewBox="0 0 10 6" aria-hidden="true">
@@ -101,7 +95,7 @@
                     </svg>
                   </button>
                 </th>
-                <th scope="col" data-key="customer" aria-sort="none">
+                <th scope="col" class="col-customer" data-key="customer" aria-sort="none">
                   <button class="sort" type="button" data-sort="customer">
                     Customer
                     <svg class="sort-mark" viewBox="0 0 10 6" aria-hidden="true">
@@ -109,7 +103,7 @@
                     </svg>
                   </button>
                 </th>
-                <th scope="col" data-key="date" aria-sort="descending">
+                <th scope="col" class="col-date" data-key="date" aria-sort="descending">
                   <button class="sort is-sorted" type="button" data-sort="date">
                     Date
                     <svg class="sort-mark" viewBox="0 0 10 6" aria-hidden="true">
@@ -117,7 +111,7 @@
                     </svg>
                   </button>
                 </th>
-                <th scope="col" data-key="amount" aria-sort="none">
+                <th scope="col" class="col-amount" data-key="amount" aria-sort="none">
                   <button class="sort" type="button" data-sort="amount">
                     Amount
                     <svg class="sort-mark" viewBox="0 0 10 6" aria-hidden="true">
@@ -125,7 +119,7 @@
                     </svg>
                   </button>
                 </th>
-                <th scope="col" data-key="payment" aria-sort="none">
+                <th scope="col" class="col-payment" data-key="payment" aria-sort="none">
                   <button class="sort" type="button" data-sort="payment">
                     Payment
                     <svg class="sort-mark" viewBox="0 0 10 6" aria-hidden="true">
@@ -133,7 +127,7 @@
                     </svg>
                   </button>
                 </th>
-                <th scope="col" data-key="status" aria-sort="none">
+                <th scope="col" class="col-status" data-key="status" aria-sort="none">
                   <button class="sort" type="button" data-sort="status">
                     Status
                     <svg class="sort-mark" viewBox="0 0 10 6" aria-hidden="true">
@@ -159,10 +153,6 @@
           </div>
         </nav>
       </section>
-
-      <p class="page-note">
-        Demo data. Changes live in this tab only.
-      </p>
     </main>
 
     <dialog class="modal" id="customer-dialog" aria-labelledby="dialog-title">
@@ -208,7 +198,7 @@
             <label for="f-status">Status</label>
             <select id="f-status" name="status">
               <option>Delivered</option>
-              <option>Process</option>
+              <option>Processing</option>
               <option>Canceled</option>
             </select>
             <p class="field-error" id="err-status"></p>
@@ -241,6 +231,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="script.js?v=20261217a" defer></script>
+    <script src="script.js?v=20261217b" defer></script>
   </body>
 </html>

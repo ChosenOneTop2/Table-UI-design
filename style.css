@@ -131,28 +131,16 @@ svg {
 }
 
 .shell {
-  max-width: 1320px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
 .head {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 12px;
-}
-
-.head-note {
-  margin-top: 4px;
-  font-size: 13.5px;
-  color: var(--muted);
-  max-width: 52ch;
-}
-
-.head-note span {
-  font-family: var(--mono);
-  color: var(--text-2);
+  margin-bottom: 14px;
 }
 
 .btn {
@@ -224,16 +212,16 @@ select:focus-visible,
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  overflow: hidden;
 }
 
 .filters {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 190px 150px auto;
-  gap: 10px 16px;
+  grid-template-columns: minmax(0, 1fr) 176px 140px auto;
+  gap: 12px;
   align-items: end;
-  padding: 10px 16px;
+  padding: 12px 16px;
   background: var(--surface-2);
+  border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0;
 }
 
 .field {
@@ -257,7 +245,7 @@ select:focus-visible,
   border: 1px solid var(--control);
   border-radius: var(--r-sm);
   background: var(--surface);
-  font-size: 15px;
+  font-size: 14.5px;
   transition: border-color 160ms var(--ease);
 }
 
@@ -325,75 +313,89 @@ select:focus-visible,
 }
 
 .table-wrap {
-  overflow-x: auto;
+  overflow: visible;
 }
 
 table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   table-layout: fixed;
 }
 
 thead th {
-  padding: 0 16px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 36px;
+  padding: 0 12px;
   border-bottom: 1px solid var(--line);
-  font-size: 13px;
+  background: var(--surface);
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--muted);
   text-align: left;
   white-space: nowrap;
 }
 
-.th-actions {
-  width: 92px;
+thead th:first-child {
+  padding-left: 20px;
 }
 
-thead th:nth-child(1) {
-  width: 12%;
+thead th:last-child {
+  padding-right: 16px;
 }
 
-thead th:nth-child(2) {
-  width: 20%;
+.col-id {
+  width: 10.5%;
 }
 
-thead th:nth-child(3) {
-  width: 21%;
+.col-product {
+  width: 14.5%;
 }
 
-thead th:nth-child(4) {
-  width: 14%;
+.col-customer {
+  width: 17.5%;
 }
 
-thead th:nth-child(5) {
-  width: 12%;
+.col-date {
+  width: 12.5%;
 }
 
-thead th:nth-child(6) {
+.col-amount {
+  width: 11.5%;
+}
+
+.col-payment {
   width: 13%;
 }
 
-thead th:nth-child(7) {
-  width: 12%;
+.col-status {
+  width: 12.5%;
 }
 
-thead th:nth-child(5) {
+.col-actions {
+  width: 8%;
+}
+
+thead th.col-amount {
   text-align: right;
 }
 
-thead th:nth-child(5) .sort {
+thead th.col-amount .sort {
   flex-direction: row-reverse;
 }
 
 .sort {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 0;
-  min-height: 38px;
+  gap: 5px;
+  padding: 6px 0;
+  min-height: 34px;
   border: 0;
   border-radius: 4px;
   background: none;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--muted);
   cursor: pointer;
@@ -405,8 +407,8 @@ thead th:nth-child(5) .sort {
 }
 
 .sort-mark {
-  width: 9px;
-  height: 6px;
+  width: 8px;
+  height: 5px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
@@ -424,7 +426,6 @@ thead th:nth-child(5) .sort {
 
 .sort.is-sorted .sort-mark {
   opacity: 1;
-  stroke: var(--text);
 }
 
 th[aria-sort="ascending"] .sort-mark {
@@ -432,12 +433,20 @@ th[aria-sort="ascending"] .sort-mark {
 }
 
 tbody td {
-  padding: 6px 16px;
+  padding: 7px 12px;
   border-bottom: 1px solid var(--line-soft);
-  font-size: 16px;
+  font-size: 14.5px;
   color: var(--text-2);
   vertical-align: middle;
   overflow-wrap: anywhere;
+}
+
+tbody td:first-child {
+  padding-left: 20px;
+}
+
+tbody td:last-child {
+  padding-right: 16px;
 }
 
 tbody tr:last-child td {
@@ -466,14 +475,14 @@ tbody tr:hover {
 
 .cell-id {
   font-family: var(--mono);
-  font-size: 13.5px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 
 .cell-product {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   color: var(--text);
   font-weight: 500;
 }
@@ -495,22 +504,24 @@ tbody tr:hover {
 
 .cell-date {
   font-family: var(--mono);
-  font-size: 13.5px;
+  font-size: 12.5px;
   color: var(--text-2);
   white-space: nowrap;
 }
 
 .cell-amount {
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--text);
   text-align: right;
-  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .cell-payment {
+  font-size: 14px;
   color: var(--text-2);
+  white-space: nowrap;
 }
 
 mark {
@@ -523,10 +534,10 @@ mark {
 .status {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
+  gap: 5px;
+  padding: 3px 8px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -545,7 +556,7 @@ mark {
   color: var(--ok);
 }
 
-.status-process {
+.status-processing {
   background: var(--wait-bg);
   color: var(--wait);
 }
@@ -558,7 +569,12 @@ mark {
 .row-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 4px;
+  gap: 2px;
+}
+
+td.col-actions {
+  padding-left: 0;
+  padding-right: 16px;
 }
 
 .icon-btn {
@@ -571,7 +587,7 @@ mark {
   border: 1px solid transparent;
   border-radius: var(--r-sm);
   background: transparent;
-  color: var(--muted);
+  color: var(--text-2);
   cursor: pointer;
   transition: background-color 140ms var(--ease), color 140ms var(--ease),
     border-color 140ms var(--ease);
@@ -603,7 +619,7 @@ mark {
   display: grid;
   justify-items: center;
   gap: 12px;
-  padding: 56px 24px;
+  padding: 48px 24px;
   text-align: center;
 }
 
@@ -613,7 +629,7 @@ mark {
 }
 
 .empty p {
-  font-size: 16px;
+  font-size: 15px;
   color: var(--text-2);
   max-width: 46ch;
 }
@@ -628,13 +644,14 @@ mark {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 6px 16px;
+  padding: 8px 16px;
   background: var(--surface-2);
   border-top: 1px solid var(--line);
+  border-radius: 0 0 calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px);
 }
 
 .pager-range {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--muted);
   font-family: var(--mono);
 }
@@ -646,12 +663,12 @@ mark {
 }
 
 .pager-step {
-  min-height: 36px;
+  min-height: 34px;
   padding: 0 12px;
   border: 1px solid transparent;
   border-radius: var(--r-sm);
   background: transparent;
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--text-2);
   cursor: pointer;
   transition: background-color 140ms var(--ease), color 140ms var(--ease);
@@ -676,19 +693,19 @@ mark {
 
 .page-gap {
   padding: 0 4px;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--muted);
 }
 
 .page-btn {
-  min-width: 36px;
-  height: 36px;
+  min-width: 34px;
+  height: 34px;
   padding: 0 8px;
   border: 1px solid transparent;
   border-radius: var(--r-sm);
   background: transparent;
   font-family: var(--mono);
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--text-2);
   cursor: pointer;
   transition: background-color 140ms var(--ease), color 140ms var(--ease);
@@ -795,12 +812,6 @@ mark {
   transform: translate(-50%, 0);
 }
 
-.page-note {
-  margin-top: 10px;
-  font-size: 12.5px;
-  color: var(--muted);
-}
-
 .not-found {
   display: grid;
   justify-items: start;
@@ -827,67 +838,30 @@ mark {
   text-decoration: none;
 }
 
-@media (max-width: 1080px) {  .filters {
-    grid-template-columns: minmax(0, 1fr) 170px 130px auto;
+@media (max-width: 1080px) {
+  .filters {
+    grid-template-columns: minmax(0, 1fr) 164px 130px auto;
+  }
+
+  thead th,
+  tbody td {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  thead th:first-child,
+  tbody td:first-child {
+    padding-left: 16px;
+  }
+
+  thead th:last-child,
+  tbody td:last-child,
+  td.col-actions {
+    padding-right: 12px;
   }
 }
 
-@media (max-width: 860px) {
-  body {
-    padding: 16px;
-  }
-
-  .head {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 14px;
-  }
-
-  .head .btn-primary {
-    align-self: flex-start;
-  }
-
-  .filters {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .field-search {
-    grid-column: 1 / -1;
-  }
-
-  .field-reset {
-    justify-content: flex-end;
-  }
-
-  .field-reset .btn {
-    width: auto;
-    min-width: 96px;
-  }
-
-  .pager {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-  }
-
-  .pager-range {
-    text-align: center;
-  }
-
-  .pager-controls {
-    justify-content: center;
-    gap: 2px;
-  }
-
-  .pager-step {
-    padding: 0 10px;
-  }
-
-  .table-wrap {
-    overflow-x: visible;
-  }
-
+@media (max-width: 960px) {
   table,
   tbody,
   td {
@@ -916,7 +890,9 @@ mark {
     border-bottom: 0;
   }
 
-  tbody td {
+  tbody td,
+  tbody td:first-child,
+  tbody td:last-child {
     display: flex;
     align-items: center;
     padding: 0;
@@ -928,6 +904,11 @@ mark {
     content: none;
   }
 
+  td.empty-cell {
+    display: block;
+    grid-column: 1 / -1;
+  }
+
   td.cell-id {
     grid-area: id;
     font-size: 13px;
@@ -935,6 +916,7 @@ mark {
 
   td.cell-product {
     grid-area: product;
+    gap: 10px;
     font-size: 16px;
   }
 
@@ -957,7 +939,7 @@ mark {
   td.cell-amount {
     grid-area: amount;
     justify-content: flex-end;
-    font-size: 15px;
+    font-size: 14px;
   }
 
   td.cell-payment {
@@ -976,6 +958,12 @@ mark {
     padding-top: 2px;
   }
 
+  .status {
+    gap: 6px;
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+
   .row-actions {
     gap: 2px;
   }
@@ -989,6 +977,64 @@ mark {
   .pager-step {
     min-height: 44px;
     min-width: 44px;
+  }
+}
+
+@media (max-width: 860px) {
+  body {
+    padding: 16px;
+  }
+
+  .head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .head .btn-primary {
+    align-self: flex-start;
+  }
+
+  .filters {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .field-search {
+    grid-column: 1 / -1;
+  }
+
+  .field input,
+  .field select {
+    height: 44px;
+  }
+
+  .field-reset {
+    justify-content: flex-end;
+  }
+
+  .field-reset .btn {
+    width: auto;
+    min-width: 96px;
+  }
+
+  .pager {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .pager-range {
+    text-align: center;
+  }
+
+  .pager-controls {
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .pager-step {
+    padding: 0 10px;
   }
 
   .form-grid {
